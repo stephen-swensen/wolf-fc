@@ -3,11 +3,8 @@
 // promoted to the top level because it's used by cutscenes (BJ victory
 // path-follow) and level spawn code as well, not just enemies.
 
-// ============================================================
 // Direction encoding — matches the original's 8-direction enum
 // (east=0, NE=1, N=2, ... SE=7). Dir 8 = "nodir" (stationary / blocked-in).
-// ============================================================
-
 enum dir =
     | east
     | northeast
@@ -34,10 +31,7 @@ module dir =
                             dir.east, dir.northeast, dir.north, dir.northwest }
 
 
-// ============================================================
 // Enemies — plane-1 tiles 108+ spawn guard / officer / SS / dog / mutant
-// ============================================================
-
 module enemies =
     import math from std::
     import random from std::
@@ -732,13 +726,10 @@ module enemies =
     let sprite_page = (e: const enemy*, px: f64, py: f64) ->
         sprite_page_with_mode(e, px, py, false)
 
-    // ============================================================
     // Enemy AI — per-frame state machine, pathfinding, line-of-sight,
     // damage application, death handling. Nested under `enemies`
     // because it operates only on enemies and has no callers outside
     // the combat / phase-transition paths.
-    // ============================================================
-
     module ai =
         import math from std::
         import random from std::
@@ -2099,15 +2090,12 @@ module enemies =
                     advance_die(g, ac, e, dt)
                 | _ -> void()
 
-    // ============================================================
     // Enemy projectile attacks: visible dodgeable objects fired by
     // Schabbs, Giftmacher, Fat, and fake Hitler. Matches the
     // original's per-boss throw/launch spawn paths plus the shared
     // per-tic projectile step. Nested under `enemies` because a
     // projectile is an enemy-fired actor: the AI spawns it and it
     // hurts the player through `ai.damage_player`.
-    // ============================================================
-
     module projectiles =
         import math from std::
 
@@ -2387,12 +2375,9 @@ module enemies =
             | _            -> projectile_kind.needle  // unreachable
 
 
-// ============================================================
 // Player-fire hitscan — called when Ctrl fires the weapon and there's a
 // chance to hit an enemy. Ray is along player->dir; we pick the nearest
 // live enemy within a small angular slice, then verify no wall is between.
-// ============================================================
-
 module hitscan =
     import math from std::
 

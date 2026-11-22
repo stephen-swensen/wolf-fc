@@ -65,10 +65,7 @@ let og_frame_dt = 1.0 / 70.0      // og_frame_tics at the 70 Hz tic rate, in sec
 let audio_buffer_frames = 1024
 let audio_cb_max_frames = 4096
 
-// ============================================================
 // Entry point
-// ============================================================
-
 let main = (args: str[]) ->
     // CLI flags. Scan all args (so flags can appear before or after --test)
     // and set the relevant module-level switches before any level is built.

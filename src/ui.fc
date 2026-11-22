@@ -4,7 +4,6 @@
 // get-psyched overlay — named `ui.fc` rather than `hud.fc` to reflect
 // that hud is only one of the many consumers.
 
-// ============================================================
 // Music enum (leaf module — AUDIOT chunk number relative to the
 // music-block base 261; chunk = 261 + music.X). Full inventory
 // matches the original game. The per-level `songs[]` table below
@@ -13,8 +12,6 @@
 // that play outside the gameplay phases (title / menu / intermission
 // / episode-end / victory). Entries annotated "(unused)" are kept
 // for future wiring (demos, boss cut-ins, high-score roll, etc.).
-// ============================================================
-
 module music =
     let corner   =  0    // per level — E1L10 Pac-Man secret ambient
     let dungeon  =  1    // per level — E2L10 secret floor
@@ -440,9 +437,7 @@ module pics =
             rc.fb[i] = rc.title_bg[i]
 
 
-// ============================================================
 // Wolf3D VGAGRAPH font rendering
-// ============================================================
 //
 // The bitmap font in VGAGRAPH has this layout (after Huffman expand):
 //   i16 height
@@ -455,7 +450,6 @@ module pics =
 // byte `col * height + row`... actually the original walks it as
 // `source[i*height + j]` so row varies faster than column when iterating
 // column-first. We just read column-major: pix[col*height + row].
-
 module font =
 
     struct info =
@@ -565,10 +559,7 @@ module font =
         261 + mus
 
 
-// ============================================================
 // HUD — status bar at screen bottom + message banner
-// ============================================================
-
 module hud =
     import random from std::
 

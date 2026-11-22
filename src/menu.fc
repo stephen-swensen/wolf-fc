@@ -306,10 +306,7 @@ module menu =
                 main_label(i, g.has_active_game), color)
         draw_help_pic(rc, vg, pal)
 
-    // ============================================================
     // Episode picker — geometry matches the original
-    // ============================================================
-
     private let render_episode_list = (rc: render_ctx*, vg: const vgagraph.vgagraph_file*,
                                         pal: const u32[], f: const font.info*,
                                         g: game*, time: f64) ->
@@ -344,10 +341,7 @@ module menu =
                 episode_label(i), color)
         draw_help_pic(rc, vg, pal)
 
-    // ============================================================
     // Difficulty picker — geometry matches the original
-    // ============================================================
-
     private let render_difficulty_list = (rc: render_ctx*, vg: const vgagraph.vgagraph_file*,
                                            pal: const u32[], f: const font.info*,
                                            g: game*, time: f64) ->
@@ -378,10 +372,7 @@ module menu =
                 row_color(pal, is_sel, false))
         draw_help_pic(rc, vg, pal)
 
-    // ============================================================
     // Sound submenu — geometry matches the original
-    // ============================================================
-
     // Three stacked sub-windows: SOUND EFFECTS / DIGITIZED SOUND / MUSIC.
     // Each header pic floats centred over the top bevel of its window
     // (matches the original visual frame). Inside each window: two rows
@@ -446,10 +437,7 @@ module menu =
                         "%d{pct}%", color)
         draw_help_pic(rc, vg, pal)
 
-    // ============================================================
     // Options submenu — wolf-fc mods (Mommy Mode, Shadow Depth, ...)
-    // ============================================================
-
     private let render_options_list = (rc: render_ctx*, vg: const vgagraph.vgagraph_file*,
                                         pal: const u32[], f: const font.info*,
                                         g: game*, time: f64) ->

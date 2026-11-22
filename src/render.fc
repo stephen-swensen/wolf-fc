@@ -163,10 +163,7 @@ struct render_ctx =
     dbg_hitch_flash: f64
 
 
-// ============================================================
 // Raycaster — DDA wall rendering
-// ============================================================
-
 module raycaster =
     import math from std::
 
@@ -690,10 +687,7 @@ module raycaster =
                             unguarded rc.vbuf[row_base + k] = bd_col_lut[k * 64 + tex_y]
 
 
-// ============================================================
 // Billboards — enemies, sprites, projectiles, BJ actor
-// ============================================================
-
 module billboards =
 
     // Collect one frame's worth of visible billboards (static sprites +
@@ -907,10 +901,7 @@ module billboards =
                             tex_col, stripe, spr_h, spr_shade, bb.alpha)
 
 
-// ============================================================
 // Overlay — viewport tints, dissolve stipple, upscale, PNG screenshots
-// ============================================================
-
 module overlay =
     import io from std::
     import math from std::

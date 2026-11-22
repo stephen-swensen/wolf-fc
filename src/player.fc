@@ -286,10 +286,7 @@ module player =
             let step = if alpha > 0.0 then max_step else 0.0 - max_step
             rotate_camera(g, 0.0 - step)
 
-    // ============================================================
     // Cheats — triggered only by player input
-    // ============================================================
-
     module cheats =
         // Cheat pop-ups hang around longer than regular pickup
         // banners so the multi-line original text can be read. The
@@ -460,10 +457,7 @@ module player =
             g.iddqd_progress = 0
             g.idkfa_progress = 0
 
-    // ============================================================
     // Player update (movement, input, use-action dispatch)
-    // ============================================================
-
     let update = (lv: level*, g: game*, dt: f64, ac: audio_ctx*) ->
         // BJ Speed slider — scales every player movement (forward /
         // back / strafe / turn). 100 = OG-faithful.

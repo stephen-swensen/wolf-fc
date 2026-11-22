@@ -15,10 +15,7 @@
 //   death_cam        — boss auto-victory cutscene for Schabbs / Giftmacher
 //                      / Fat / real Hitler
 
-// ============================================================
 // BJ victory cutscene — triggered by stepping on an exit tile on a boss map
-// ============================================================
-
 module bj_victory =
     private let run_speed        = 2.19
     private let jump_speed       = 0.73
@@ -163,9 +160,7 @@ module bj_victory =
                 episode_end.enter(g)
 
 
-// ============================================================
 // Death-cam cutscene (Schabbs / Giftmacher / Fat / real Hitler)
-// ============================================================
 //
 // The four "auto-victory" bosses end the episode via a multi-beat
 // cutscene rather than dropping a key for an exit-tile walk: hold on
@@ -182,7 +177,6 @@ module bj_victory =
 // to a target color. We just ramp `g->dc_fade` linearly through the
 // fade-out and fade-in sub-phases and hold at 1.0 during the taunt
 // card.
-
 module death_cam =
     import math from std::
 
@@ -440,10 +434,7 @@ module death_cam =
                 overlay.dissolve_stipple(rc, backdrop_color, g.dc_fade)
 
 
-// ============================================================
 // Intermission — per-level tally screen
-// ============================================================
-
 module intermission =
     // Count-up rates for the intermission animation (units per
     // second). Tuned to match the original's "cash-register zip"
@@ -851,10 +842,7 @@ module intermission =
         hud.render(rc, vg, pal, g)
 
 
-// ============================================================
-// Episode end, victory, game over, title
-// ============================================================
-
+// Episode end — the per-episode victory screen
 module episode_end =
     // Transition to the per-episode victory screen. Called when the
     // intermission is dismissed on level 8 (boss/finale) of the
@@ -949,7 +937,6 @@ module episode_end =
         hud.render(rc, vg, pal, g)
 
 
-// ============================================================
 // Per-episode ending text — VGAGRAPH chunks 143..148 hold one
 // article-markup chunk per episode. Article syntax (case-insensitive
 // for the command letter):
@@ -965,8 +952,6 @@ module episode_end =
 // Pages are word-wrapped between an outer four-piece window-frame
 // border (the original's help-frame pic chunks). Layout constants
 // below mirror the original game's text layout.
-// ============================================================
-
 module endart_screen =
     private let backcolor    = 0x11
     private let top_margin   = 16
@@ -1373,10 +1358,7 @@ module title_screen =
             high_scores_screen.render(rc, vg, pal, f, hs, time)
             apply_fade(rc, time - title_hold - credits_hold, highscores_hold)
 
-// ============================================================
 // PG-13 splash — short intro pic before the title sequence
-// ============================================================
-
 module pg13_screen =
     // Auto-advance after this many seconds even without a keypress, so
     // a player who walks away comes back to a usable screen rather
@@ -1404,9 +1386,7 @@ module pg13_screen =
         pics.draw(rc, vg, pal, pics.id.pg13, rc.ui_offset_x + pic_x, pic_y)
 
 
-// ============================================================
 // High-scores screen — top-7 table, optional inline name entry
-// ============================================================
 //
 // Triggered from three sites:
 //   1. Death with no lives left

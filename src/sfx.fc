@@ -584,10 +584,7 @@ module sfx =
             trigger_panned_gain(sound_id, ac, pan, gain)
 
 
-// ============================================================
 // Audio thread — the command-ring consumer
-// ============================================================
-
 // The consumer half of the lock-free audio pipeline. The main thread
 // produces requests (sfx.trigger, music swaps) onto `audio_ctx.cmd_ring`;
 // this module drains and applies them — on SDL's audio thread in the

@@ -1,9 +1,6 @@
 // Wolf-FC data loading — palette, VSWAP pages, map decompression.
 
-// ============================================================
 // WL6 data-directory resolution
-// ============================================================
-
 module data_path =
     import sys from std::
     import io from std::
@@ -58,10 +55,7 @@ module data_path =
     let wl6 = (data_dir: const str, name: const str) ->
         alloc("%s{data_dir}/%s{name}")!
 
-// ============================================================
 // Little-endian binary readers
-// ============================================================
-
 module bytes =
     let u16 = (buf: const u8[], off: i64) ->
         buf[off] | ((u16) buf[off + 1] << 8)
@@ -73,10 +67,7 @@ module bytes =
     let i32 = (buf: const u8[], off: i64) ->
         (i32) u32(buf, off)
 
-// ============================================================
 // Wolf3D 256-color VGA palette
-// ============================================================
-
 module palette =
     // Build and return a 256-entry ARGB8888 palette from Wolf3D's 6-bit VGA data.
     // Caller owns the returned slice.
@@ -153,10 +144,7 @@ module palette =
         let b = c & 0xFFu32
         0xFF000000u32 | ((r >> 1) << 16) | ((g >> 1) << 8) | (b >> 1)
 
-// ============================================================
 // VSWAP.WL6 — page manager for wall textures, sprites, sounds
-// ============================================================
-
 module vswap =
     import io from std::
 
@@ -239,10 +227,7 @@ module vswap =
         let off = page_offset(vs, tex_page)
         vs.raw[off + col * 64 + row]
 
-// ============================================================
 // Map loading — MAPHEAD + GAMEMAPS, Carmack + RLEW decompression
-// ============================================================
-
 module maps =
     import io from std::
 
@@ -370,9 +355,7 @@ module maps =
         alloc(level { walls = walls, objects = objects,
             width = w, height = h })!
 
-// ============================================================
 // VGAGRAPH — Huffman-compressed UI graphics, fonts, pictures
-// ============================================================
 //
 // Three files work together:
 //   VGADICT.<ext>   — 510 bytes, 255 Huffman nodes (bit0, bit1 u16 each)
@@ -384,7 +367,6 @@ module maps =
 // height) pair per picture, picture index = chunk - STARTPICS. Fonts sit at
 // STARTFONT..STARTFONT+NUMFONT-1. Status-bar, title, face, digit, etc. are
 // pictures referenced by absolute chunk number (see the `pics.id` enum in ui.fc).
-
 module vgagraph =
     import io from std::
 
@@ -560,10 +542,7 @@ module vgagraph =
         defer free(planar)
         unplane(planar, w, h)
 
-// ============================================================
 // Audio data — AUDIOHED + AUDIOT chunk manager
-// ============================================================
-
 module audio =
     import io from std::
 

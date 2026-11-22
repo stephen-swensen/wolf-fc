@@ -8,13 +8,10 @@
 // avoids the platform-specific f64-to-bytes dance that a binary
 // format would need.
 
-// ============================================================
 // Shared user-data-directory helpers (leaf module — kept free of
 // cross-module deps so both `save` and `render.overlay` can reach
 // for it without forming a cycle through the phase-enter calls
 // save makes into cutscenes modules).
-// ============================================================
-
 module paths =
     import io from std::
     import sys from std::
@@ -48,7 +45,6 @@ module paths =
                 | err(_) -> false
 
 
-// ============================================================
 // Crash-surviving diagnostic log (leaf module). When $WOLF_FC_DIAG is set,
 // breadcrumbs the main loop + audio callback to ~/.wolf-fc/diag.log, fsync'd
 // after every line so the trail reaches the disk platter even if the process
@@ -59,7 +55,6 @@ module paths =
 // no-op on a `none` handle — unless the env var is set. The platter-flush goes
 // through std::io's sync(), which forces the bytes to disk on every target
 // (fsync on POSIX, _commit on Windows). A debugging aid, never shipped on.
-// ============================================================
 module diag =
     import io from std::
     import sys from std::
@@ -127,14 +122,11 @@ module diag =
             ignore io.close(f)
 
 
-// ============================================================
 // User preferences — sound toggles + future settings, persisted at
 // `~/.wolf-fc/config` so they survive across launches. Distinct from
 // `module save` (per-game-state slot files) since prefs aren't tied
 // to any one playthrough. Format mirrors the save files: line-oriented
 // text, one token per line.
-// ============================================================
-
 module config =
     import io from std::
     import text from std::
@@ -1080,20 +1072,6 @@ module save =
                                 difficulty = difficulty, score = score
                             }
 
-// ============================================================
-// High scores — persistent table of top-7 finishes. Read once at
-// startup, rewritten whenever a new score qualifies. Same text-line
-// format as the save / config files; the file lives at
-// `~/.wolf-fc/highscores`.
-//
-// Insertion + display rules match the original game: a new
-// (score, completed) is strictly compared against each row top-down;
-// the first row it beats is the insert point, with everything from
-// there shifting down (the bottom entry is dropped). Score ties
-// break on the higher `completed` (level reached) — losing the
-// tie-break still counts as not qualifying.
-// ============================================================
-
 // High-scores screen state — process-wide, persists across games.
 // `scores` is the 7-row table loaded once at startup (or seeded with
 // the original game's defaults on first launch) and rewritten whenever a
@@ -1113,7 +1091,17 @@ struct highscore_ctx =
     // title) can persist the table once. Cleared on next entry.
     pending_save: bool
 
-
+// High scores — persistent table of top-7 finishes. Read once at
+// startup, rewritten whenever a new score qualifies. Same text-line
+// format as the save / config files; the file lives at
+// `~/.wolf-fc/highscores`.
+//
+// Insertion + display rules match the original game: a new
+// (score, completed) is strictly compared against each row top-down;
+// the first row it beats is the insert point, with everything from
+// there shifting down (the bottom entry is dropped). Score ties
+// break on the higher `completed` (level reached) — losing the
+// tie-break still counts as not qualifying.
 module highscore =
     import io from std::
     import text from std::

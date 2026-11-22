@@ -74,13 +74,10 @@ struct level =
     total_treasures: i32       // treasure pickups (cross/chalice/bible/crown)
 
 
-// ============================================================
 // Difficulty — the three spawn-tile tiers (base, +36, +72) are gated
 // per the original's difficulty rules: base always spawns; +36 needs
 // >= medium; +72 needs >= hard. `g->difficulty` is set from the menu
 // selection.
-// ============================================================
-
 enum difficulty =
     | baby
     | easy
@@ -88,10 +85,7 @@ enum difficulty =
     | hard
 
 
-// ============================================================
 // Doors
-// ============================================================
-
 module doors =
     enum door_state =
         | closed
@@ -363,10 +357,7 @@ module doors =
             | closed -> void()
 
 
-// ============================================================
 // Push-walls
-// ============================================================
-
 module pushwall =
     import math from std::
 
@@ -477,10 +468,7 @@ module pushwall =
                     lv.tilemap[bx * 64 + by] = pw.orig_tile
 
 
-// ============================================================
 // Item pickups (types + walk-over collection)
-// ============================================================
-
 module pickups =
     enum item_kind =
         | decoration    // static sprite, no pickup behavior
@@ -685,10 +673,7 @@ module pickups =
             | decoration            -> void()
 
 
-// ============================================================
 // Tilemap (world geometry + static sprite objects)
-// ============================================================
-
 module tilemap =
     import math from std::
 
@@ -878,10 +863,7 @@ module tilemap =
         | _  -> tile
 
 
-// ============================================================
 // Area connectivity (matches the original)
-// ============================================================
-
 module areas =
     // Per-tile area numbering (matches the original's area tiles).
     // Plane-0 floor tiles 107..(107+num_areas-1) name an area; doors
@@ -997,10 +979,7 @@ module areas =
                         changed = true
 
 
-// ============================================================
 // Level spawn (player start, sprites, enemies, markers)
-// ============================================================
-
 module spawn =
     // Plane-1 tile classification for enemy spawning. Dir values 0..3
     // are east/north/west/south (matches dir.east / .north etc. after
@@ -1467,10 +1446,7 @@ module spawn =
                     lv.path_arrows[idx] = (u8) ((i32) dir.nodir)
 
 
-// ============================================================
 // Level lifecycle — build / free / reload the per-level state
-// ============================================================
-
 // Type-associated module for `struct level`: construction and lifecycle.
 // `level { ... }` stays struct construction; `level.build` / `level.destroy`
 // / `level.reload` / `level.reset_counters` are module access.

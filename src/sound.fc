@@ -13,16 +13,13 @@
 // `imf` (music) and `adlib` (SFX). `digi` plays 8-bit PCM straight from
 // VSWAP — no chip involved.
 
-// ============================================================
 // IMF — id Music Format (OPL2 music)
-// ============================================================
 //
 // An IMF stream is a flat sequence of 4-byte events —
 // `[reg, val, delay_lo, delay_hi]` — written straight to an OPL2 chip
 // at a 700 Hz tick rate, with `delay` saying how many ticks to wait
 // before the next event. Owns a dedicated OPL2 chip so it doesn't
 // contend with the SFX chip's registers.
-
 module imf =
 
     // IMF event-clock rate. The stream's `delay` field is measured in
@@ -176,9 +173,7 @@ module imf =
         free(p)
 
 
-// ============================================================
 // AdLib SFX — id-Software AdLib sound-effect format (OPL2, 140 Hz)
-// ============================================================
 //
 // An AdLibSound chunk has a 23-byte header (length, priority, 16-byte
 // instrument, block) followed by one byte per 140 Hz tick — zero means
@@ -196,7 +191,6 @@ module imf =
 //   0 mChar    1 cChar    2 mScale   3 cScale
 //   4 mAttack  5 cAttack  6 mSus     7 cSus
 //   8 mWave    9 cWave   10 nConn   11..15 padding
-
 module adlib =
 
     let tick_rate = 140
@@ -374,16 +368,13 @@ module adlib =
             chip_gain * user_gain)
 
 
-// ============================================================
 // Digi — digitized 8-bit PCM from VSWAP (no OPL2)
-// ============================================================
 //
 // VSWAP's trailing pages are raw 8-bit unsigned PCM recorded at 7042 Hz,
 // indexed via a sound-info table on the very last page. The player holds
 // up to 4 simultaneous slots (matches Wolf3D's Sound Blaster mixing),
 // resamples nearest-neighbor to the output rate, and mixes additively
 // with the OPL2 samples that other drivers already wrote.
-
 module digi =
 
     let src_rate = 7042.0
@@ -566,9 +557,7 @@ module digi =
             buf[ri] = sr
 
 
-// ============================================================
 // Mixer — final audio pipeline
-// ============================================================
 //
 // Orchestrates one audio-fill cycle: zero → music → AdLib SFX → digi PCM,
 // all summed into an i32 scratch buffer, then soft-clipped into the
@@ -593,7 +582,6 @@ module digi =
 // Integer-only, no trig, trivially cheap at 88.2 kHz. Mirrors how OG
 // Sound Blaster hardware summed FM + PCM in the analog domain — gentle
 // saturation instead of flat-topping into crunchy digital clipping.
-
 module mixer =
     let knee  = 24000
     let range = 8767     // 32767 - knee; the asymptote reaches max_out
