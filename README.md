@@ -59,7 +59,7 @@ Wolf-FC searches for these files in three locations, in priority order:
 1. **`$WOLF_FC_DATA_DIR`** (env override). Highest priority — useful for ad-hoc runs and CI: `WOLF_FC_DATA_DIR=/path/to/wl6 wolf-fc`. On MSYS2/Windows, use a Windows-style mixed path (e.g. `C:/msys64/home/me/wl6`) since the binary's `fopen()` is a Windows C-runtime call that doesn't translate POSIX mounts. `cygpath -m /your/path` prints the right form.
 2. **`~/.wolf-fc/data_dir.txt`** — a single line of plain text containing a folder path. The Windows installer writes this on install; you can also edit it by hand to relocate the data files later, or `echo /path/to/wl6 > ~/.wolf-fc/data_dir.txt` on Linux/macOS if you'd rather not set an env var.
 3. **`./data/`** (relative to the current working directory). The dev workflow: drop the files in the project's `data/` directory and `./run.sh` / `make` / `./build/wolf-fc` find them.
-4. **`$(PREFIX)/share/wolf-fc/data/`** (compile-time install location). The fallback baked into the binary at build time. `make install` will copy `./data/*.WL6` here automatically when present; otherwise put them there manually after install.
+4. **`$(PREFIX)/share/wolf-fc/data/`** (compile-time install location). The fallback baked into the binary at build time (the Makefile passes it to `fcc` as `--flag install_data_dir=...`; the DOS build has none). `make install` will copy `./data/*.WL6` here automatically when present; otherwise put them there manually after install.
 
 The startup banner prints `Data dir: <path>` so you can see which layout the running binary picked.
 

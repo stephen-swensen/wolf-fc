@@ -1,4 +1,4 @@
-# Make build output (binary, generated wolf-fc.c, generated install_path.fc)
+# Make build output (binary, generated wolf-fc.c, flag stamp)
 /build/
 
 # Installer artifacts (`make installer` output)

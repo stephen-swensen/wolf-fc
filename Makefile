@@ -59,16 +59,17 @@ endif
 BUILD_DIR := build/$(BUILD_OS)
 
 # Where `make install` puts the WL6 data files (when ./data/ is present
-# at install time). Baked into the binary at build time via $(GEN_FC) so
-# the installed `wolf-fc` knows where to look without any wrapper script.
+# at install time). Passed to the program at build time as
+# `--flag install_data_dir=...` (read by `#flag` in src/data.fc), so the
+# installed `wolf-fc` knows where to look without any wrapper script.
 INSTALL_DATA_DIR := $(datadir)/wolf-fc/data
 
 # On Windows the binary's fopen() is a C-runtime call that doesn't know
 # about MSYS2's POSIX-style mounts (`/usr/local/...`). Translate the
 # baked path to a Windows-style mixed path (`C:/msys64/usr/local/...`)
-# via cygpath -m. The translated form is what gets baked into
-# install_path.fc; `make install` itself still uses the POSIX path for
-# `install -d` / `install -m` (which DO understand the mounts).
+# via cygpath -m. The translated form is what the flag carries; `make
+# install` itself still uses the POSIX path for `install -d` / `install -m`
+# (which DO understand the mounts).
 ifneq ($(IS_WINDOWS),)
     BAKED_DATA_DIR := $(shell cygpath -m '$(INSTALL_DATA_DIR)' 2>/dev/null || echo '$(INSTALL_DATA_DIR)')
 else
@@ -88,7 +89,6 @@ else
     BIN := $(BUILD_DIR)/wolf-fc$(EXE)
 endif
 GEN_C  := $(BUILD_DIR)/wolf-fc.c
-GEN_FC := $(BUILD_DIR)/install_path.fc
 
 # LEN_REPR=16|32 passes fcc --len-repr, the stored width of slice lengths
 # (default 64). The language is the same at every width; a narrow one makes
@@ -96,7 +96,12 @@ GEN_FC := $(BUILD_DIR)/install_path.fc
 # caps a slice at 32767 or 2^31-1 elements. The DOS build always uses 32
 # (DOS_C below); `make native LEN_REPR=32` is a Linux build with the same
 # limits. (16 is too small for the game: its data files are over 32 KB.)
-FCC_FLAGS := $(if $(LEN_REPR),--len-repr $(LEN_REPR))
+#
+# The install data dir rides along as a flag the source reads with `#flag`.
+# It is quoted for a PREFIX with spaces in it; fcc takes the value byte for
+# byte, so no FC-string escaping is needed.
+FCC_FLAGS := $(if $(LEN_REPR),--len-repr $(LEN_REPR)) \
+             --flag 'install_data_dir=$(BAKED_DATA_DIR)'
 FCC_FLAGS_STAMP := $(BUILD_DIR)/fcc-flags
 ifneq ($(IS_WINDOWS),)
     WIN_RES := $(BUILD_DIR)/wolf-fc-res.o
@@ -163,9 +168,9 @@ print-version:
 	@echo $(VERSION)
 
 ifeq ($(NATIVE),1)
-$(BIN): $(SRCS_FC) $(GEN_FC) $(FCC_FLAGS_STAMP) | $(BUILD_DIR)
+$(BIN): $(SRCS_FC) $(FCC_FLAGS_STAMP) | $(BUILD_DIR)
 	$(CHECK_FCC)
-	fcc --native $(FCC_FLAGS) $(SRCS_FC) $(GEN_FC) $(SRCS_STDLIB) -o $@ $(LIBS)
+	fcc --native $(FCC_FLAGS) $(SRCS_FC) $(SRCS_STDLIB) -o $@ $(LIBS)
 else
 $(BIN): $(GEN_C) $(WIN_RES)
 	$(CC) $(CFLAGS) -o $@ $(GEN_C) $(WIN_RES) $(LIBS)
@@ -199,7 +204,7 @@ $(WIN_RES): $(WIN_RC) $(GEN_VER) | $(BUILD_DIR) $(WIN_ICO)
 # string forms. FORCE-rebuilt every run (Make can't see commit-driven
 # VERSION changes), but the cmp+mv keeps the mtime stable when the value is
 # unchanged so windres only re-runs when the version actually moves. Same
-# idiom as $(GEN_FC) below.
+# idiom as $(FCC_FLAGS_STAMP) below.
 $(GEN_VER): FORCE | $(BUILD_DIR)
 	@printf '#define WOLFFC_VER_CSV %s\n#define WOLFFC_VER_STR "%s"\n' \
 		'$(VERSION_CSV)' '$(VERSION)' > $@.tmp
@@ -221,34 +226,29 @@ define CHECK_FCC
 	}
 endef
 
-$(GEN_C): $(SRCS_FC) $(GEN_FC) $(FCC_FLAGS_STAMP) | $(BUILD_DIR)
+$(GEN_C): $(SRCS_FC) $(FCC_FLAGS_STAMP) | $(BUILD_DIR)
 	$(CHECK_FCC)
-	fcc $(FCC_FLAGS) $(SRCS_FC) $(GEN_FC) $(SRCS_STDLIB) -o $@
+	fcc $(FCC_FLAGS) $(SRCS_FC) $(SRCS_STDLIB) -o $@
 
 # The C the DOS build compiles (`make dos-c`, run by dos/build-dos.sh):
-# the same program with 32-bit slice lengths, DJGPP's native width.
+# the same program with 32-bit slice lengths, DJGPP's native width. No
+# install_data_dir flag: a DOS install is a directory with data/ in it.
 DOS_C := build/dos/wolf-fc.c
-$(DOS_C): $(SRCS_FC) $(GEN_FC)
+$(DOS_C): $(SRCS_FC)
 	$(CHECK_FCC)
 	@mkdir -p $(dir $@)
-	fcc --len-repr 32 $(SRCS_FC) $(GEN_FC) $(SRCS_STDLIB) -o $@
+	fcc --len-repr 32 $(SRCS_FC) $(SRCS_STDLIB) -o $@
 dos-c: $(DOS_C)
 
-# Bake the resolved install data dir into a generated FC module so the
-# binary can fall back to it at run time. Depends on FORCE so the recipe
-# always runs (Make can't track command-line PREFIX changes); the cmp +
-# mv pattern keeps the file's mtime stable when the value hasn't actually
-# changed, so downstream targets don't churn.
+# The fcc flags (LEN_REPR, and the install data dir that PREFIX decides),
+# recorded so that changing them regenerates the C and relinks the native
+# binary. Depends on FORCE so the recipe always runs (Make can't track
+# command-line variable changes); the cmp + mv pattern keeps the file's
+# mtime stable when the flags haven't actually changed, so downstream
+# targets don't churn.
 .PHONY: FORCE
 FORCE:
 
-$(GEN_FC): FORCE | $(BUILD_DIR)
-	@printf 'module install_path =\n    let data_dir = "%s"\n' \
-		"$(BAKED_DATA_DIR)" > $@.tmp
-	@if cmp -s $@.tmp $@ 2>/dev/null; then rm $@.tmp; else mv $@.tmp $@; fi
-
-# The fcc flags (LEN_REPR), recorded the same way so that changing them
-# regenerates the C and relinks the native binary.
 $(FCC_FLAGS_STAMP): FORCE | $(BUILD_DIR)
 	@printf '%s\n' "$(FCC_FLAGS)" > $@.tmp
 	@if cmp -s $@.tmp $@ 2>/dev/null; then rm $@.tmp; else mv $@.tmp $@; fi

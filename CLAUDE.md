@@ -35,7 +35,7 @@ The project also serves as an end-to-end demo of FC: stdlib usage, modules, gene
 - **`./run.sh [args]`** — `make -s` then exec the binary.
 - **`./run.sh --test <cmd>...`** — Headless scripted-play mode (see below).
 - Press **`s`** in-game for a screenshot in `~/.wolf-fc/screenshots/`. See `README.md`.
-- Data search order: `$WOLF_FC_DATA_DIR` → `./data/` → install location (`$(PREFIX)/share/wolf-fc/data`, baked in via `build/install_path.fc`). Startup banner prints `Data dir: <path>`.
+- Data search order: `$WOLF_FC_DATA_DIR` → `./data/` → install location (`$(PREFIX)/share/wolf-fc/data`, passed by the Makefile as `--flag install_data_dir=...` and read with `#flag` in `src/data.fc`). Startup banner prints `Data dir: <path>`.
 
 ## Headless Test Mode (`--test`)
 

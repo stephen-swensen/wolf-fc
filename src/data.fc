@@ -6,6 +6,18 @@ module data_path =
     import io from std::
     import text from std::
 
+    // The install location's data directory, $(PREFIX)/share/wolf-fc/data,
+    // which the Makefile passes as `--flag install_data_dir=<path>`
+    // (drive-letter form on Windows). A build without the flag (the DOS
+    // build, run-native.sh, the editor) has no install location, so the last
+    // step of `resolve` falls back to ./data and a missing file is reported
+    // there.
+#if install_data_dir
+    private let install_dir = #flag install_data_dir
+#else
+    private let install_dir = "data"
+#end
+
     // Read ~/.wolf-fc/data_dir.txt (single line, plain text). The
     // Windows installer writes this file with the directory the user
     // picked at install time; deliberately separate from the `config`
@@ -31,8 +43,7 @@ module data_path =
     //   1. $WOLF_FC_DATA_DIR (env override — highest priority for ad-hoc runs / CI)
     //   2. ~/.wolf-fc/data_dir.txt (set by the Windows installer)
     //   3. ./data            (dev workflow / running from project dir)
-    //   4. install_path.data_dir (compile-time install location, baked
-    //                             into build/install_path.fc by the Makefile)
+    //   4. install_dir       (the install location, passed by the Makefile)
     // Returns a heap str the caller stores on `game.data_dir` and frees
     // at exit. Probes for VSWAP.WL6 to decide whether ./data is the real
     // data dir (a stray empty `data/` shouldn't shadow the install
@@ -49,7 +60,7 @@ module data_path =
                 let probe = alloc("data/VSWAP.WL6")!
                 defer free(probe)
                 if io.exists(probe) then alloc("data")!
-                else alloc("%s{install_path.data_dir}")!
+                else alloc("%s{install_dir}")!
 
     // Build a "<dir>/<name>" path. Caller frees the result.
     let wl6 = (data_dir: const str, name: const str) ->
