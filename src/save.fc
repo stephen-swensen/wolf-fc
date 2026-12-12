@@ -319,7 +319,7 @@ module config =
     // returns the defaults — no failure mode, since "no preferences
     // saved yet" is the expected state on a first launch.
     let load = () ->
-        let p = defaults()
+        let mut p = defaults()
         match config_path() with
         | none -> p
         | some(path) ->

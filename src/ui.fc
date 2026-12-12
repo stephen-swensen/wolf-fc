@@ -47,7 +47,7 @@ module music =
     // Per-level music: songs[episode * 10 + level] = music track id.
     // Indexed by the running `g->level_num` (0..59). Used by
     // font.music_chunk_for_phase to pick the gameplay-phase track.
-    let songs = i32[] { len = 60,
+    let const songs = i32[] { len = 60,
         getthem,  searchn,  pow,      suspense, getthem,  searchn,  pow,      suspense, warmarch, corner,
         nazi_omi, pregnant, goingaft, headache, nazi_omi, pregnant, headache, goingaft, warmarch, dungeon,
         introcw3, nazi_rap, twelfth,  zerohour, introcw3, nazi_rap, twelfth,  zerohour, ultimate, pacman,
