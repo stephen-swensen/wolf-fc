@@ -26,3 +26,4 @@ src/*.fc
 /usr/local/share/fcc/stdlib/sys.fc
 /usr/local/share/fcc/stdlib/math.fc
 /usr/local/share/fcc/stdlib/random.fc
+/usr/local/share/fcc/stdlib/memory.fc

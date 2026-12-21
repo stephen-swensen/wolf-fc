@@ -124,7 +124,7 @@ ifeq ($(strip $(FCC_STDLIB)),)
 else
     STDLIB_DIR  := $(FCC_STDLIB)
 endif
-SRCS_STDLIB := $(addprefix $(STDLIB_DIR)/,io.fc text.fc sys.fc math.fc random.fc)
+SRCS_STDLIB := $(addprefix $(STDLIB_DIR)/,io.fc text.fc sys.fc math.fc random.fc memory.fc)
 
 .PHONY: all dev native dos-c clean install uninstall check help print-bin print-version icon icon-check-deps installer
 
