@@ -1462,7 +1462,7 @@ module level =
         let difficulty = g.difficulty
         let mommy_mode = g.mommy_mode
         let a = arena.make(65536)
-        let mem = arena.allocator(a)
+        let mem = arena.as_allocator(a)
         let lv = alloc(level {
             arena = a,
             tilemap = alloc(u8[] { len = map_size * map_size }, mem)!,

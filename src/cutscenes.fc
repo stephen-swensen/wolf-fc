@@ -738,7 +738,7 @@ module intermission =
     // right-aligns the last digit at pixel column `x`; false starts
     // the first digit at x.
     let write_lpic_number = (rc: render_ctx*, vg: const vgagraph.vgagraph_file*, pal: const u32[],
-                             x: i32, y: i32, num: i32, align_right: bool) ->
+                             x: i32, y: i32, num: i32, align_right: bool = true) ->
         let mut n = if num < 0 then 0 else num
         let digits = i32[] { len = 12 }
         let mut count = 0
@@ -784,7 +784,7 @@ module intermission =
         write_lpic_number(rc, vg, pal, ox + 26 * 8, 2 * 8, mapon, false)
 
         write_lpic_text(rc, vg, pal, ox + 14 * 8, 7 * 8, "BONUS")
-        write_lpic_number(rc, vg, pal, ox + 36 * 8, 7 * 8, g.inter_bonus_shown, true)
+        write_lpic_number(rc, vg, pal, ox + 36 * 8, 7 * 8, g.inter_bonus_shown)
 
         write_lpic_text(rc, vg, pal, ox + 16 * 8, 10 * 8, "TIME")
         write_lpic_text(rc, vg, pal, ox + 16 * 8, 12 * 8, " PAR")
@@ -833,11 +833,11 @@ module intermission =
                        else -1
         let ratio_right = ox + 37 * 8
         if kr_shown >= 0 then
-            write_lpic_number(rc, vg, pal, ratio_right, 14 * 8, kr_shown, true)
+            write_lpic_number(rc, vg, pal, ratio_right, 14 * 8, kr_shown)
         if sr_shown >= 0 then
-            write_lpic_number(rc, vg, pal, ratio_right, 16 * 8, sr_shown, true)
+            write_lpic_number(rc, vg, pal, ratio_right, 16 * 8, sr_shown)
         if tr_shown >= 0 then
-            write_lpic_number(rc, vg, pal, ratio_right, 18 * 8, tr_shown, true)
+            write_lpic_number(rc, vg, pal, ratio_right, 18 * 8, tr_shown)
 
         hud.render(rc, vg, pal, g)
 
@@ -930,9 +930,9 @@ module episode_end =
         let sr = avg_sr
         let tr = avg_tr
         let ratio_right_x = ox + 30 * 8     // 240
-        intermission.write_lpic_number(rc, vg, pal, ratio_right_x, 14 * 8, kr, true)
-        intermission.write_lpic_number(rc, vg, pal, ratio_right_x, 16 * 8, sr, true)
-        intermission.write_lpic_number(rc, vg, pal, ratio_right_x, 18 * 8, tr, true)
+        intermission.write_lpic_number(rc, vg, pal, ratio_right_x, 14 * 8, kr)
+        intermission.write_lpic_number(rc, vg, pal, ratio_right_x, 16 * 8, sr)
+        intermission.write_lpic_number(rc, vg, pal, ratio_right_x, 18 * 8, tr)
         // HUD status bar at the bottom — same draw path as gameplay.
         hud.render(rc, vg, pal, g)
 

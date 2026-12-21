@@ -733,8 +733,8 @@ module save =
                     // Either way, load is now reproducible rather
                     // than inheriting whatever stream position the
                     // live game had reached.
-                    g.rng_enemy = random.pcg_random.make_with_channel(0u64, enemies.rng_channel)
-                    g.rng_face  = random.pcg_random.make_with_channel(0u64, hud.rng_channel)
+                    g.rng_enemy = random.pcg_random.make(0u64, enemies.rng_channel)
+                    g.rng_face  = random.pcg_random.make(0u64, hud.rng_channel)
                     // Same reasoning for the per-episode running
                     // totals: a save written before the `episode` line
                     // existed carries none, and inheriting the live

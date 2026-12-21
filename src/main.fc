@@ -356,8 +356,8 @@ let main = (args: str[]) ->
         has_active_game = false,
         msg_buf = alloc(u8[] { len = 256 })!,
         msg_len = 0, msg_timer = 0.0,
-        rng_enemy = random.pcg_random.make_with_channel(rng_seed, enemies.rng_channel),
-        rng_face = random.pcg_random.make_with_channel(rng_seed, hud.rng_channel)
+        rng_enemy = random.pcg_random.make(rng_seed, enemies.rng_channel),
+        rng_face = random.pcg_random.make(rng_seed, hud.rng_channel)
     })!
     spawn.find_player_start(lv_data, g)
     io.write("  player at (%4.1f{g.pos_x}, %4.1f{g.pos_y})\n", stdout)
