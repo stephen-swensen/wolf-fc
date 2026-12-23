@@ -197,6 +197,18 @@ assert_contains "pickup:standing-on-item-takes-nothing" \
 assert_contains "pickup:item-beside-you-is-left" \
     "goto:6,14 turnl:90 wait:1 pickups" \
     "(7,14) kind=cross"
+# An enemy killed in an open doorway drops its clip on the door's own tile,
+# and rays passing through the open door mark that tile, so the clip can be
+# taken. Guard [18] is lured into the door at (43,33) (see
+# doors:auto-close-waits-for-actor-to-clear) and killed there; the one shot
+# that woke it leaves 49 rounds, and the drop makes 53.
+DOORWAY_KILL="iddqd goto:41,33 wait:3 setammo:50 fire wait:60 goto:44,33 wait:320 goto:41,33 killenemy:18"
+assert_contains "pickup:doorway-drop-lands-on-door-tile" \
+    "$DOORWAY_KILL wait:1 pickups" \
+    "(43,33) kind=clip_small"
+assert_contains "pickup:doorway-drop-is-collected" \
+    "$DOORWAY_KILL goto:42,33 wait:1 state" \
+    "ammo=53"
 
 section "static-sprites"
 # Wolf3D blocking decorations (barrels, wells, tables, etc.) stop the player.

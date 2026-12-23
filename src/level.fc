@@ -689,9 +689,11 @@ module tilemap =
     // ray, and a door stops it unless the ray crosses the door's midline
     // inside the tile at a point the slab has already slid clear of.
     // A ray reaching a door tile from the door's edge-on axis stops
-    // there, as in the raycaster; a door tile is never itself marked
-    // (it isn't floor) but rays continue through an open one. The
-    // wall a ray stops at isn't marked either. The sliding push-wall counts as solid
+    // there, as in the raycaster. A ray that clears a door marks the
+    // door's tile like any floor it crosses, so a clip dropped in an
+    // open doorway can be collected and an actor standing in one counts
+    // as drawn; the wall or door slab that stops a ray leaves its tile
+    // unmarked. The sliding push-wall counts as solid
     // at its current tile (the raycaster does an exact box test; the
     // difference is a sliver during the slide). Actors then count as
     // drawn when their tile or a floor neighbour is marked — see
@@ -751,9 +753,6 @@ module tilemap =
                         let wm_tile = (i32) math.floor(wm)
                         let in_tile = if side == 0 then wm_tile == map_y else wm_tile == map_x
                         if in_tile && wm - math.floor(wm) >= lv.door_pos[dn] then break
-                    // A door tile itself is never marked (it isn't
-                    // floor), but rays run on through an open one.
-                    continue
                 lv.vis_tiles[idx] = true
 
     struct sprite_obj =
