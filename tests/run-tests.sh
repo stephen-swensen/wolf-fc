@@ -206,6 +206,11 @@ DOORWAY_KILL="iddqd goto:41,33 wait:3 setammo:50 fire wait:60 goto:44,33 wait:32
 assert_contains "pickup:doorway-drop-lands-on-door-tile" \
     "$DOORWAY_KILL wait:1 pickups" \
     "(43,33) kind=clip_small"
+# The drop sits at the tile's centre (43.5,33.5), not on the body, which fell
+# mid-step at x=43.344: from (41.5,33.5) that is exactly two tiles off.
+assert_contains "pickup:drop-lands-on-tile-centre" \
+    "$DOORWAY_KILL probe" \
+    "tile(43,33) page=134 walk d=2.000"
 assert_contains "pickup:doorway-drop-is-collected" \
     "$DOORWAY_KILL goto:42,33 wait:1 state" \
     "ammo=53"
