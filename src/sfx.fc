@@ -631,11 +631,8 @@ module audio_thread =
     // here. That is what lets the whole thing run lock-free — the main loop never
     // blocks on the audio thread. `stream` is the device buffer (interleaved
     // stereo i16) and `len` its size in bytes (4 bytes per stereo frame).
-    // Non-capturing (references only module-level bindings), so
-    // `&audio_thread.callback` yields a plain C function pointer. `stream` is
-    // typed u8* (not any*) so the generated C trampoline matches
-    // SDL_AudioCallback's `void(*)(void*, Uint8*, int)` exactly — an any* there
-    // trips -Werror=incompatible-pointer-types against the real SDL field.
+    // Non-capturing (references only module-level bindings), so it has the C
+    // function pointer `audio_spec.callback` holds.
     let callback = (userdata: any*, stream: u8*, len: i32) ->
         let ac = (audio_ctx*) userdata
         // Diagnostic heartbeat: publish that this callback fired (see audio_ctx).

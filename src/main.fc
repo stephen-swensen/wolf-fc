@@ -668,7 +668,7 @@ let main = (args: str[]) ->
         freq = w.ac.sample_rate, format = sdl2.audio_s16sys,
         channels = 2u8, silence = 0u8, samples = (u16) audio_buffer_frames,
         padding = 0u16, size = 0u32,
-        callback = &audio_thread.callback, userdata = (any*) w.ac
+        callback = some(audio_thread.callback), userdata = (any*) w.ac
     }
     let mut obtained = default(sdl2.audio_spec)
     let audio_dev = sdl2.open_audio(default(any*), 0, &spec, &obtained, 0)
