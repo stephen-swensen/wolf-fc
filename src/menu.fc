@@ -859,11 +859,11 @@ module quit_prompts =
     // Pick the i-th prompt out of either the override pool (when non-
     // empty) or the built-in pool. Caller is responsible for choosing
     // a valid index.
-    let at = (override_pool: const str[], i: i32) ->
+    let at = (override_pool: const (const str)[], i: i32) ->
         if override_pool.len > 0i64 then
             override_pool[i % override_pool.len]
         else builtin_at(i)
 
-    let count = (override_pool: const str[]) ->
+    let count = (override_pool: const (const str)[]) ->
         if override_pool.len > 0i64 then (i32) override_pool.len
         else builtin_count
